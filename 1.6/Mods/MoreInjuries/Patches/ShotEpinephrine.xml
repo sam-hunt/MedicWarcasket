@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The adrenaline shot under More Injuries (Th3Fr3d.ExtendedInjuries), which has an adrenaline
+  of its own and a heart condition of its own that the shot would otherwise know nothing of.
+  Both are named here as plain defNames on the shot's ShotExtension (its header has why they are
+  not def references) and this file is the only place either is named: with this root closed,
+  or a def below renamed upstream, the shot is the main tree's shot.
+
+  The dose. More Injuries knows adrenaline by one def, AdrenalineRush: its epinephrine injector
+  adds 0.75 of severity to it, and its CPR, its defibrillator, its hypovolemic shock and its
+  first aid routine all read that def and no other. The shot keeps MDWC_Adrenaline and gives
+  the same 0.75 beside it, so to that mod a shot is an injection of epinephrine: a
+  defibrillator and CPR work up to half again as well on the patient, shock is slowed, and its
+  doctors do not spend an injector on a patient who has had the shot. Replacing our hediff
+  with theirs was the other design and was dropped: their pain factor bottoms at 0.8, so a
+  shot would no longer stand a downed patient up, and the boost and crash settings, the Combat
+  Extended stages and the top-level target rule would each need a second path.
+
+  doseSeverityCap 0.95: a shot never raises AdrenalineRush past it and leaves a patient
+  already above it alone. More Injuries gives a pawn adrenaline of its own on most hits in a
+  fight, up to 1.8, and from 1.75 the hediff is an overdose that can stop the heart, so an
+  uncapped dose in a fight would often cause the arrest it is meant to help treat. 0.95 keeps
+  the top of the treatment bonus (its curve is flat from 0.8 to 1) and stays under 1, where
+  the hediff's next stage costs Manipulation and Sight. givesDose is a mod setting defaulting
+  to this value.
+
+  The arrest. CardiacArrest is that mod's usual way for a badly bleeding pawn to die, treated
+  by CPR or, in its first stage, a defibrillator, both researched and both rolled on the
+  doctor's Medicine. stopsArrests false: a shot that removed it outright would skip all of
+  that, so it is offered as a mod setting and off unless the player turns it on. On, the shot
+  stops it as it stops vanilla's heart attack, at any stage.
+
+  One xpath on our own def, which Tests/1.6/CompatPatchTests.cs resolves against the main
+  tree; nothing here reaches into More Injuries' defs, so nothing here can fail against a
+  changed copy of them. Values read from its 1.6 folder as shipped on the Workshop.
+-->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/VEF.Abilities.AbilityDef[defName="MDWC_AdrenalineShot"]/modExtensions/li[@Class="MedicWarcasket.ShotExtension"]</xpath>
+    <value>
+      <doseHediff>AdrenalineRush</doseHediff>
+      <doseSeverity>0.75</doseSeverity>
+      <doseSeverityCap>0.95</doseSeverityCap>
+      <givesDose>true</givesDose>
+      <arrestHediff>CardiacArrest</arrestHediff>
+      <stopsArrests>false</stopsArrests>
+    </value>
+  </Operation>
+</Patch>

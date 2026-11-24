@@ -24,7 +24,8 @@
     remove the attack instead of adding the surge, and lets it reach a hostile with one, since
     a cure-only shot stands nobody up. It is a mod setting defaulting to this value; off, the
     patient gets the surge as any other would (ShotExtension's header lists every rule it
-    gates).
+    gates). The extension's other fields name another mod's hediffs and are a compat root's
+    to set (1.6/Mods/MoreInjuries/Patches/ShotEpinephrine.xml); here they stay empty.
 
     autocastPlayerDefault true: with the armor worn, a shot follows every dressing until the
     pilot's gizmo is right-clicked off. The ability keeps that right-click as a flip of this

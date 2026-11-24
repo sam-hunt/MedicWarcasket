@@ -7,6 +7,9 @@
     <!-- Combat Extended: the set's plating, bulk, carry and shield on CE's scale and the
          helmet sealed against CE's smoke. Patches only, so it needs no art root. -->
     <li IfModActive="CETeam.CombatExtended">1.6/Mods/CombatExtended</li>
+    <!-- More Injuries: the adrenaline shot also counts as that mod's epinephrine, and may
+         stop its cardiac arrest. One patch on our own def, so it needs no art root. -->
+    <li IfModActive="Th3Fr3d.ExtendedInjuries">1.6/Mods/MoreInjuries</li>
   </v1.6>
   <v1.7>
     <!-- 1.7 runs the 1.6 tree unchanged: the Waylith CLR maps every UnityEngine
@@ -16,5 +19,6 @@
     <li>1.6</li>
     <li IfModActive="vanillaexpanded.gravship">1.6/Mods/VanillaGravshipExpanded</li>
     <li IfModActive="CETeam.CombatExtended">1.6/Mods/CombatExtended</li>
+    <li IfModActive="Th3Fr3d.ExtendedInjuries">1.6/Mods/MoreInjuries</li>
   </v1.7>
 </loadFolders>

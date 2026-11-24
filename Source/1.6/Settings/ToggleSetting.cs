@@ -5,7 +5,8 @@ using Verse;
 namespace MedicWarcasket;
 
 // One on/off def field, what a Tunable is for a number: the two CompProperties_MedicAI aiCasts
-// flags, the armor's and the shoulders', the adrenaline shot's ShotExtension stopsHeartAttacks,
+// flags, the armor's and the shoulders', the adrenaline shot's ShotExtension stopsHeartAttacks
+// and its two compat flags, givesDose and stopsArrests,
 // the man in black incident's pawnKind (ours or not)
 // and pawnFixedGender (fixed or not), and our kind's requiresResearch. Until the player flips it the value is DefaultValue,
 // the def field as the XML (and any patch) leaves it, read by the settings'

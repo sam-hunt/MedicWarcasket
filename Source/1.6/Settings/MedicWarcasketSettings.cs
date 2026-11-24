@@ -9,12 +9,12 @@ namespace MedicWarcasket;
 // The set's mod settings: the window frame, the ExposeData / LoadDefaultsFromDefs / ApplyToDefs /
 // ResetToDefaults fan-out, the time formats and the shared row helpers. The class is split
 // across Settings_<Section>.cs partials, one per window section (the dressing, the shot, the
-// work, the man in black), each owning its fields, scribe entries, def-backed defaults, apply,
-// reset and draw, so a setting is a one-file edit; each partial's header lists the def fields
-// it writes. Each setting overrides a def field, written onto the def by ApplyToDefs (at
-// startup, then whenever the window closes), so every reader of those fields, vanilla's and
-// VEF's included, sees the setting with no code of its own. The defaults, and the rationale
-// for them, are the defs'.
+// work, the man in black, More Injuries), each owning its fields, scribe entries, def-backed
+// defaults, apply, reset and draw, so a setting is a one-file edit; each partial's header lists
+// the def fields it writes. Each setting overrides a def field, written onto the def by
+// ApplyToDefs (at startup, then whenever the window closes), so every reader of those fields,
+// vanilla's and VEF's included, sees the setting with no code of its own. The defaults, and the
+// rationale for them, are the defs'.
 // Nothing here is saved into a game: a save loads the same with any settings, and with none.
 //
 // Each ability section's header carries the ability's own icon, read off the def at draw
@@ -92,6 +92,7 @@ public partial class MedicWarcasketSettings : ModSettings
         ExposeShotSettings();
         ExposeWorkSettings();
         ExposeStrangerSettings();
+        ExposeMoreInjuriesSettings();
     }
 
     // Reads the def-backed defaults before the first ApplyToDefs overwrites them; defs must be
@@ -105,6 +106,7 @@ public partial class MedicWarcasketSettings : ModSettings
             return;
         LoadDressingDefaults(defs);
         LoadShotDefaults(defs);
+        LoadMoreInjuriesDefaults(defs);
         LoadWorkDefaults();
         defaultsLoaded = true;
     }
@@ -120,6 +122,7 @@ public partial class MedicWarcasketSettings : ModSettings
             return;
         ApplyDressingToDefs(defs);
         ApplyShotToDefs(defs);
+        ApplyMoreInjuriesToDefs(defs);
         Generation++;
         TrimWornSuites();
         TrimWornInjectors();
@@ -131,6 +134,7 @@ public partial class MedicWarcasketSettings : ModSettings
         ResetShotSettings();
         ResetWorkSettings();
         ResetStrangerSettings();
+        ResetMoreInjuriesSettings();
     }
 
     // Each section opens on its summary under its header, then one row per setting, and a reset
@@ -165,6 +169,7 @@ public partial class MedicWarcasketSettings : ModSettings
         DrawShotSection(listing);
         DrawWorkSection(listing);
         DrawStrangerSection(listing);
+        DrawMoreInjuriesSection(listing);
         listing.Gap(SectionGap);
         contentHeight = listing.CurHeight;
         listing.End();
@@ -197,8 +202,12 @@ public partial class MedicWarcasketSettings : ModSettings
     // empty slot. The tooltip covers the icon and the text only, not the empty width after them.
     // The height is the icon's: the ability icons are full-bleed 128px art, which a square much
     // under 48px blurs past recognition. An item's icon may pass a material, as Widgets.ThingIcon
-    // draws one, and a scale for art padded inside its canvas.
-    private static void SectionHeader(Listing_Standard listing, string key, Texture icon, string tooltip, bool first = false, Material iconMat = null, float iconScale = 1f)
+    // draws one, and a scale for art padded inside its canvas. The text is a key of ours, or,
+    // through SectionHeaderLabeled, a label read from elsewhere (another mod's name).
+    private static void SectionHeader(Listing_Standard listing, string key, Texture icon, string tooltip, bool first = false, Material iconMat = null, float iconScale = 1f) =>
+        SectionHeaderLabeled(listing, key.Translate(), icon, tooltip, first, iconMat, iconScale);
+
+    private static void SectionHeaderLabeled(Listing_Standard listing, string label, Texture icon, string tooltip, bool first = false, Material iconMat = null, float iconScale = 1f)
     {
         const float headerGap = 4f;
         const float headerHeight = 48f;
@@ -216,7 +225,6 @@ public partial class MedicWarcasketSettings : ModSettings
         TextAnchor anchor = Text.Anchor;
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
-        string label = key.Translate();
         Widgets.Label(rect, label);
         if (!tooltip.NullOrEmpty())
             TooltipHandler.TipRegion(new Rect(left, rect.y, rect.xMin - left + Text.CalcSize(label).x, rect.height), tooltip);

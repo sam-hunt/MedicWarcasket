@@ -37,6 +37,9 @@ engine.PACKAGE_ID = "shunter.medicwarcasket"
 # Save Our Ship 2 is deliberately absent: 1.6/Patches/SOS2Patch.xml is a
 # best-effort mirror of VFEP's own patch (its header), checked statically by
 # Tests/1.6/CompatPatchTests.cs and never booted here.
+# More Injuries is absent too, though LoadFolders.xml opens a root for it: the
+# mod declares no 1.7 support and logs load errors of its own, and the root is
+# one patch on our own def that the same test resolves.
 engine.SMOKE_ACTIVE_MODS = [
     "brrainz.harmony",
     "ludeon.rimworld",

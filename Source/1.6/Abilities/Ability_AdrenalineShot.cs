@@ -21,6 +21,10 @@ namespace MedicWarcasket;
 // (PawnUtility.ShouldSendNotificationAbout, so a raider medic's cure of a raider stays out of
 // the player's feed); any other patient gets the MDWC_Adrenaline hediff at full severity, a
 // fresh one or an existing one refreshed (set, not added: vanilla would merge the severities).
+// A compat root may name one more hediff of each kind on the ShotExtension (its header): a
+// second heart hediff the shot stops as it stops a heart attack, and a second hediff a surge
+// doses (GiveDose). The message and the cursor line name whichever heart hediff is stopped by
+// its own label.
 // Apply is the one path, used by the cast toil, by the dressing's autocast toil and by a raider
 // medic's cast (CompMedicAI) alike, so the charge, the cooldown and the sound are the same
 // either way. Design in
@@ -64,6 +68,7 @@ public class Ability_AdrenalineShot : Ability_MedicTargeted
     private int descriptionGeneration = -1;
     private bool descriptionAutoCast;
     private bool autoCastFlipped;
+    private readonly List<Hediff> stoppedScratch = new();
 
     // Raised by the command while VEF draws the button (see the header).
     public bool Drawing { get; set; }
@@ -75,13 +80,34 @@ public class Ability_AdrenalineShot : Ability_MedicTargeted
     public static Ability_AdrenalineShot WornBy(Pawn pilot) =>
         JobDriver_MedicCast.FindAbility(pilot, MDWC_DefOf.MDWC_AdrenalineShot) as Ability_AdrenalineShot;
 
-    private static bool HasHeartAttack(Pawn patient) =>
-        patient.health?.hediffSet.HasHediff(MDWC_DefOf.HeartAttack) ?? false;
+    private ShotExtension Extension => def.GetModExtension<ShotExtension>();
 
-    // Whether this shot would stop the patient's heart attack: they have one and the def's
-    // ShotExtension says the shot stops it (a mod setting). Every heart attack rule asks this.
-    public bool StopsHeartAttack(Pawn patient) =>
-        (def.GetModExtension<ShotExtension>()?.stopsHeartAttacks ?? false) && HasHeartAttack(patient);
+    // The patient's hediffs this shot removes instead of adding the surge: vanilla's heart
+    // attack while the def's ShotExtension has the shot stop it, and the heart hediff a compat
+    // root names there while its own flag is on (both mod settings).
+    private void FillStopped(Pawn patient, List<Hediff> outHediffs)
+    {
+        outHediffs.Clear();
+        ShotExtension extension = Extension;
+        List<Hediff> hediffs = patient.health?.hediffSet.hediffs;
+        if (extension == null || hediffs == null)
+            return;
+        HediffDef arrest = extension.StoppedArrest;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            HediffDef hediff = hediffs[i].def;
+            if ((extension.stopsHeartAttacks && hediff == MDWC_DefOf.HeartAttack) || (arrest != null && hediff == arrest))
+                outHediffs.Add(hediffs[i]);
+        }
+    }
+
+    // Whether this shot would stop the patient's heart attack, or the other heart hediff it
+    // stops. Every heart attack rule asks this.
+    public bool StopsHeartAttack(Pawn patient)
+    {
+        FillStopped(patient, stoppedScratch);
+        return stoppedScratch.Count > 0;
+    }
 
     private static Hediff Adrenaline(Pawn patient) =>
         patient.health?.hediffSet.GetFirstHediffOfDef(MDWC_DefOf.MDWC_Adrenaline);
@@ -210,19 +236,20 @@ public class Ability_AdrenalineShot : Ability_MedicTargeted
         injector.UsedOnce();
         if (StopsHeartAttack(patient))
         {
-            List<Hediff> attacks = patient.health.hediffSet.hediffs.Where(h => h.def == MDWC_DefOf.HeartAttack).ToList();
+            List<Hediff> attacks = stoppedScratch.ToList();
+            string stopped = attacks[0].def.label;
             foreach (Hediff attack in attacks)
                 patient.health.RemoveHediff(attack);
             if (ReportsToPlayer || PawnUtility.ShouldSendNotificationAbout(patient))
-                Messages.Message("MDWC_HeartAttackStopped".Translate(patient.LabelShortCap), patient, MessageTypeDefOf.PositiveEvent);
-        }
-        else if (Adrenaline(patient) is { } existing)
-        {
-            existing.Severity = MDWC_DefOf.MDWC_Adrenaline.initialSeverity;
+                Messages.Message("MDWC_HeartAttackStopped".Translate(patient.LabelShortCap, stopped), patient, MessageTypeDefOf.PositiveEvent);
         }
         else
         {
-            patient.health.AddHediff(MDWC_DefOf.MDWC_Adrenaline);
+            if (Adrenaline(patient) is { } existing)
+                existing.Severity = MDWC_DefOf.MDWC_Adrenaline.initialSeverity;
+            else
+                patient.health.AddHediff(MDWC_DefOf.MDWC_Adrenaline);
+            GiveDose(patient);
         }
         if (pawn != null && pawn.Faction != Faction.OfPlayer)
         {
@@ -234,6 +261,25 @@ public class Ability_AdrenalineShot : Ability_MedicTargeted
         cooldown = Find.TickManager.TicksGame + GetCooldownForPawn();
     }
 
+    // The surge's second hediff, where a compat root names one on the ShotExtension and its
+    // flag is on: raised by the extension's dose up to its cap (ShotExtension.Dosed), a fresh
+    // one added first where the patient has none. Set on the first instance, the one its own
+    // mod reads, and never added to, as with our own hediff.
+    private void GiveDose(Pawn patient)
+    {
+        ShotExtension extension = Extension;
+        HediffDef dose = extension?.Dose;
+        if (dose == null)
+            return;
+        Hediff existing = patient.health.hediffSet.GetFirstHediffOfDef(dose);
+        float current = existing?.Severity ?? 0f;
+        float dosed = ShotExtension.Dosed(current, extension.doseSeverity, extension.doseSeverityCap);
+        if (dosed <= current)
+            return;
+        existing ??= patient.health.AddHediff(dose);
+        existing.Severity = dosed;
+    }
+
     // The label beside the cursor: the shots loaded and, over a patient with a heart attack,
     // what the shot will do about it.
     public override string ExtraLabelMouseAttachment(LocalTargetInfo target)
@@ -243,7 +289,10 @@ public class Ability_AdrenalineShot : Ability_MedicTargeted
             return null;
         string first = "MDWC_ShotsLabel".Translate(injector.RemainingCharges, injector.MaxCharges);
         if (target.Thing is Pawn patient && StopsHeartAttack(patient) && ValidateTarget(patient, showMessages: false))
-            return first + "\n" + "MDWC_ShotStopsHeartAttack".Translate();
+        {
+            FillStopped(patient, stoppedScratch);
+            return first + "\n" + "MDWC_ShotStopsHeartAttack".Translate(stoppedScratch[0].def.label);
+        }
         return first;
     }
 

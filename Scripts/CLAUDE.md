@@ -20,7 +20,7 @@ the smoke list); the engines live in the `l10n/` submodule. Nothing here ships.
 - **`integration-smoke-test.py`** (game closed, pre-release) boots the deployed mod on a pinned
   list (the VFEP chain, Odyssey, Vanilla Gravship Expanded and Combat Extended so their compat
   roots open), then fails on any logged error attributed to this mod or a VFEP/VEF/VGE/CE seam.
-  Save Our Ship 2 is deliberately off the list: its patch is best-effort. Sibling-mod "dump WILL
+  Save Our Ship 2 and More Injuries are deliberately off the list: both are best-effort. Sibling-mod "dump WILL
   fail" warnings at launch are expected: the probe is ticked for every family mod but each boot
   loads only its own list.
 - **Translation passes are deferred until shortly before release**, one language at a time on

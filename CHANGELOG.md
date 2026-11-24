@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- More Injuries support: an adrenaline shot also works as its epinephrine, and a new setting lets a shot stop a cardiac arrest
+
 ### Fixed
 
 - Lowering the shot capacity setting no longer breaks reloading on shoulders that held more shots

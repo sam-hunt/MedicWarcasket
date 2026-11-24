@@ -26,8 +26,9 @@
   <MDWC_ShotHostile>{0} is hostile.</MDWC_ShotHostile>
   <MDWC_ShotAlreadyRushing>{0} already has an adrenaline shot.</MDWC_ShotAlreadyRushing>
   <MDWC_ShotsLabel>Shots: {0} / {1}</MDWC_ShotsLabel>
-  <MDWC_ShotStopsHeartAttack>Stops the heart attack</MDWC_ShotStopsHeartAttack>
-  <MDWC_HeartAttackStopped>{0}'s heart attack has stopped.</MDWC_HeartAttackStopped>
+  <!-- {0} in the first and {1} in the second are the label of the condition stopped, the game's own heart attack or another mod's, as translated there -->
+  <MDWC_ShotStopsHeartAttack>Stops the {0}</MDWC_ShotStopsHeartAttack>
+  <MDWC_HeartAttackStopped>{0}'s {1} has stopped.</MDWC_HeartAttackStopped>
   <MDWC_ShotAutocastDesc>When autocast is enabled, each patient gets a shot as their dressing ends.</MDWC_ShotAutocastDesc>
 
   <!-- Both abilities' tooltips: the reload item is a mod setting, so the def text cannot name it -->
@@ -124,6 +125,13 @@
   <MDWC_StrangerSummaryReplaced>Another mod chooses the stranger, so the warcasket settings have no effect.</MDWC_StrangerSummaryReplaced>
   <!-- {0} is the summary sentence before it -->
   <MDWC_StrangerSummaryAnyGender>{0} The stranger has no forced gender.</MDWC_StrangerSummaryAnyGender>
+
+  <!-- More Injuries section (Settings_MoreInjuries.cs), shown only while that mod is active and headed by its own name. {1} in each tooltip, and {0} in the second label, is one of that mod's own condition labels, as translated there: its adrenaline rush, then its cardiac arrest -->
+  <MDWC_ShotDose>Shot works as epinephrine</MDWC_ShotDose>
+  <MDWC_ShotDoseDesc>When enabled, an adrenaline shot will also raise the patient's {1} as an epinephrine injector does, without causing an overdose. When disabled, it will give only its own boost. Default: {0}.</MDWC_ShotDoseDesc>
+
+  <MDWC_ShotArrest>Shot stops a {0}</MDWC_ShotArrest>
+  <MDWC_ShotArrestDesc>When enabled, an adrenaline shot will stop a {1} instead of giving the boost. When disabled, it will give the boost as usual. Default: {0}.</MDWC_ShotArrestDesc>
 
   <MDWC_DefaultSuffix> (default)</MDWC_DefaultSuffix>
   <MDWC_Enabled>enabled</MDWC_Enabled>
