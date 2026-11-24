@@ -440,8 +440,9 @@ suite reference, never this state.
     The sustainer is the toil's own `Interact_Tend`, since VEF's lapses with the warmup toil
     (2.1); the restart at the seam is accepted until the sound review in `TODOs.md`. Check range
     and line of sight; on failure the beam breaks.
-  - Each time `ticksPerTend` elapses: re-run `FillTendable` (injuries and fresh missing parts,
-    plus every other tendable hediff with the helmet worn, in tend-priority order). Tend its first
+  - Each time `ticksPerTend` elapses: re-run `FillTendable` (fresh missing parts and injuries,
+    plus every other tendable hediff with the helmet worn, in tend-priority order; an injury or
+    other hediff counts only if it carries a tend timer, the rule in the method's header). Tend its first
     entry with `Tended(quality, maxQuality, 1)`; batch position 1 suppresses vanilla's
     per-hediff text, and the dressing throws its own in vanilla's words ("{wound} tended",
     "Quality {q}" with the quality that wound rolled), so each wound is announced as it lands.

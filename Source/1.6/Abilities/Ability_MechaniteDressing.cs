@@ -148,14 +148,19 @@ public class Ability_MechaniteDressing : Ability_MedicTargeted
 
     public bool TreatsDiseases => WearsMedicHelmet(pawn);
 
-    // Every hediff the beam tends, in tend-priority order: injuries and fresh missing parts,
-    // plus, with the helmet worn, every other tendable hediff that carries a tend timer
-    // (HediffComp_TendDuration: diseases, infections, parasites, mechanites, the chronic
-    // conditions). A tendable hediff without the timer stays TendableNow once tended, so the
-    // beam would tend it again every interval, a kit a pass, until it cleared or the suite ran
-    // dry. Vanilla's one such hediff is the heart attack (Hediff_HeartAttack rolls its own cure
-    // chance per tend), which is the adrenaline shot's to stop (Ability_AdrenalineShot
-    // .StopsHeartAttack) and never the beam's.
+    // Every hediff the beam tends, in tend-priority order: fresh missing parts, injuries that
+    // carry a tend timer (HediffComp_TendDuration), and, with the helmet worn, every other
+    // tendable hediff that carries one (diseases, infections, parasites, mechanites, the
+    // chronic conditions). The timer is what ends a tend: Hediff.TendableNow turns false only
+    // through its AllowTend, and Tended does nothing on a hediff without comps to hear it, so
+    // a tendable hediff without the timer stays TendableNow once tended and the beam would tend
+    // it again every interval, drawing on the suite each pass, until it cleared or the suite
+    // ran dry. Such hediffs are left to whatever else treats them: vanilla's heart attack
+    // (Hediff_HeartAttack rolls its own cure chance per tend), which is the adrenaline shot's
+    // to stop (Ability_AdrenalineShot.StopsHeartAttack), Anomaly's Digested injury, and any
+    // modded injury built on InjuryBase without the comp, which inherits tendable from it. A
+    // fresh missing part needs no timer: its own Tended clears the freshness its TendableNow
+    // asks for. Verified against 1.7.
     private void FillTendable(Pawn patient, List<Hediff> outHediffs)
     {
         outHediffs.Clear();
@@ -166,8 +171,8 @@ public class Ability_MechaniteDressing : Ability_MedicTargeted
             Hediff hediff = hediffs[i];
             if (!hediff.TendableNow())
                 continue;
-            if (hediff is Hediff_Injury || hediff is Hediff_MissingPart
-                || (diseases && hediff.TryGetComp<HediffComp_TendDuration>() != null))
+            if (hediff is Hediff_MissingPart
+                || ((diseases || hediff is Hediff_Injury) && hediff.TryGetComp<HediffComp_TendDuration>() != null))
                 outHediffs.Add(hediff);
         }
         TendUtility.SortByTendPriority(outHediffs);

@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Lowering the shot capacity setting no longer breaks reloading on shoulders that held more shots
+- The mechanite dressing no longer spends kits again and again on a wound that tending cannot settle
 
 ## [1.0.0] - 2026-11-07
 
