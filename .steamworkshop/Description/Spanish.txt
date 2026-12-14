@@ -32,6 +32,7 @@ En las opciones del mod puedes hacer que el forastero llegue dentro de este ata�
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]: obligatorio.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]: parche integrado, con valores de armadura, volumen equipado y capacidades de masa y de volumen a la par de las series de la era espacial de VFE Pirates. La adrenalina reduce la supresibilidad.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]: sigue sus reglas de vacío para ataúdes de guerra.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185]More Injuries[/url]: las inyecciones de adrenalina también funcionan como su epinefrina.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730151836]Warcaskets can work![/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730543694]Warcaskets can haul![/url] y [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3535194807]Hardworking Warcaskets[/url]: compatibles.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]: apto para EVA con las mismas reglas que las series propias de VFE Pirates.
 [/list]

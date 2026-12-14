@@ -32,6 +32,7 @@
 [*]必須安裝[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]：內建補丁，護甲數值、穿著體積與體積攜帶能力比照VFE Pirates的太空級戰棺。腎上腺素會讓人更難被壓制。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]：遵循其戰棺的真空抵抗力規則。
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185]More Injuries[/url]：腎上腺素注射也可當作該模組的epinephrine使用。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730151836]Warcaskets can work![/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730543694]Warcaskets can haul![/url]與[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3535194807]Hardworking Warcaskets[/url]：相容。
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]：與VFE Pirates原有的套裝採用相同規則，具備EVA能力。
 [/list]

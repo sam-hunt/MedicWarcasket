@@ -32,6 +32,7 @@ Mod 設定で,黒衣の不審者をこのウォーキャスケット姿で登場
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]: 必須です.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]: パッチを内蔵しており,アーマー値,かさ,積載量が他の宇宙世紀のウォーキャスケットと同水準に調整されます.アドレナリンが効いている間は制圧されにくくなります.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]: ウォーキャスケット向けの真空耐性のルールに従います.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185]More Injuries[/url]: アドレナリン注射は,同MODのエピネフリンとしても使えます.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730151836]Warcaskets can work![/url],[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730543694]Warcaskets can haul![/url],[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3535194807]Hardworking Warcaskets[/url]: 対応しています.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]: VFE Pirates本体のセットと同じ条件でEVA対応になります.
 [/list]

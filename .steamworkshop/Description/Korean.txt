@@ -32,6 +32,7 @@
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]: 필수입니다.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]: 패치가 내장되어 있으며, 방어도, 부피, 허용 부피가 다른 우주시대 워캐스킷과 비슷한 수준입니다. 아드레날린을 맞으면 제압 상태에 잘 빠지지 않습니다.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]: 워캐스킷용 진공 저항 규칙을 따릅니다.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185]More Injuries[/url]: 아드레날린 주사가 이 모드의 에피네프린 역할도 합니다.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730151836]Warcaskets can work![/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730543694]Warcaskets can haul![/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3535194807]Hardworking Warcaskets[/url]: 호환됩니다.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]: VFE Pirates의 기본 세트와 같은 규칙으로 선외활동(EVA) 등급을 받습니다.
 [/list]

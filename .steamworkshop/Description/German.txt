@@ -12,7 +12,7 @@ Rüstung, Schulterpanzer und Helm entstehen in der Kriegssarg-Gießerei und werd
 [list]
 [*][b]Torso:[/b] Bringt den Mechanitenverband mit, und der Pilot kann weiterhin als Arzt arbeiten: behandeln, operieren, füttern und retten.
 [*][b]Schulterpanzer:[/b] Bringen die Fähigkeit Adrenalinspritze und eine höhere Behandlungsgeschwindigkeit mit.
-[*][b]Helm:[/b] Verbessert die Behandlungsqualität und bringt ein diagnostisches Optikmodul mit, das das Sehen des Piloten unterstützt.
+[*][b]Helm:[/b] Verbessert die Behandlungsqualität und bringt ein diagnostisches Optikmodul mit, das den Piloten beim Sehen unterstützt.
 [/list]
 
 [h2]Mechanitenverband[/h2]
@@ -27,11 +27,12 @@ In den Mod-Einstellungen kannst du festlegen, dass der Fremde in diesem Kriegssa
 [hr][/hr]
 [h1]Mod-Kompatibilität[/h1]
 [list]
-[*]Kann gefahrlos zu bestehenden Spielständen hinzugefügt werden.
+[*]Kann gefahrlos zu bestehenden Speicherständen hinzugefügt werden.
 [*]Kann nicht gefahrlos entfernt werden, solange jemand in das Set eingesargt ist.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2723801948]Vanilla Factions Expanded - Pirates[/url]: erforderlich.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]: Eingebauter Patch. Rüstungswerte, Bulk und Bulk-Kapazität liegen auf dem Niveau der Raumfahrt-Sets aus VFE Pirates. Adrenalin senkt die Anfälligkeit für Unterdrückung.
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]: Es gelten dessen Vakuumregeln für Kriegssärge.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606]Vanilla Gravship Expanded[/url]: Es gelten die Vakuumregeln der Mod für Kriegssärge.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185]More Injuries[/url]: Adrenalinspritzen dienen auch als Epinephrin dieser Mod.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730151836]Warcaskets can work![/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2730543694]Warcaskets can haul![/url] und [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3535194807]Hardworking Warcaskets[/url]: kompatibel.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1909914131]Save Our Ship 2[/url]: EVA-tauglich nach denselben Regeln wie die Sets aus VFE Pirates.
 [/list]
@@ -39,7 +40,7 @@ In den Mod-Einstellungen kannst du festlegen, dass der Fremde in diesem Kriegssa
 [hr][/hr]
 [h1]FAQ[/h1]
 
-[b]F: Wie bekomme ich es?[/b]
+[b]F: Wie bekomme ich das Set?[/b]
 A: Erforsche das VFE-Pirates-Projekt 'Raumfahrt-Kriegssärge' und baue das Set dann wie jedes andere in der Kriegssarg-Gießerei.
 
 [b]F: Ist das Set unausgewogen?[/b]
