@@ -1,6 +1,6 @@
 # Glossary, Medic Warcasket-specific terminology
 
-Per-language files here (`German.md`, `Russian.md`, `ChineseSimplified.md`,
+Per-language files here (`Russian.md`, `ChineseSimplified.md`,
 and so on, named after the RimWorld language folder) hold everything about
 a language's translation that is specific to this mod: the medic set's own
 coined terms, the Workshop title pattern, the charge nouns with that

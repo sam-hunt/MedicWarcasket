@@ -330,8 +330,8 @@ Still open, each a one-line change if wanted:
   is the precedent).
 - **Charge noun "dose".** Vanilla prints it only through plural and lookup slots, so each
   language's rendering must survive the plural worker: a single word in French (its worker
-  never reads the plural table), a `plural.txt` row where the language needs one (German
-  "Dosis / Dosen", Russian with `case.txt`), nothing for Chinese, Korean or Japanese. Each
+  never reads the plural table), a `plural.txt` row where the language needs one
+  (Russian with `case.txt`), nothing for Chinese, Korean or Japanese. Each
   roster language has a one-word equivalent, so "dose" stands; the translation pass records
   the forms in the glossary's "Charge nouns" section, and if a language cannot be made to
   render it the fallback is "charge", which VFEP's own sets already localize.
