@@ -20,7 +20,7 @@ the upstream rows; a VFEP term is changed there first.
 |---|---|---|
 | medic warcasket / shoulders / helmet | Sanitäter-Kriegssarg / Sanitäter-Kriegssarg-Schulterpanzer / Sanitäter-Kriegssarg-Helm | Upstream label pattern; medic = Sanitäter per Core backstories `Paramedic45.titleShort`, `SpaceMarineMedic10.title` (Space-Marine-Sanitäter), `VatgrownMedic53`. |
 | Medic (the series, in prose) | der Sanitäter | Same grounding; masculine, so the article matches Kriegssarg. |
-| Workshop title / `MDWC_SettingsCategory` | Sanitäter-Kriegssarg | Contains Kriegssarg; the two are coupled. |
+| Mod name / `MDWC_SettingsCategory` | Sanitäter-Kriegssarg | Contains Kriegssarg. |
 | warcasket (the trait label) | Kriegssarg | The bare upstream noun (no community pack to mirror). Cited in settings as `Merkmal 'Kriegssarg'` per Core Keyed `TraitLabelWithDesc` `Merkmal: {TRAITLABEL}` and the single-quote rule. |
 | mechanite dressing (ability, section header) | Mechanitenverband (m.) | Coined. Mechaniten per Core `FibrousMechanites` = Fasermechaniten, `SensoryMechanites` = Sensorikmechaniten; Verband per Core `labelTendedWell` = bandagiert and `Nurse61` "Verbände wechseln". |
 | dress (verb) / dressing (the act) | verbinden, einen Mechanitenverband anlegen; der Verband | Same grounding; the register read unified `ansetzen` onto `anlegen`, the reportStrings' verb. |
@@ -42,18 +42,17 @@ the upstream rows; a VFEP term is changed there first.
 | autocast | automatisches Wirken | Coined from Core `AbilityCastingTime` = Wirkzeit; VEF ships English only, so the gizmo itself reads "autocasting". |
 | hostile target | {0} ist feindlich. | Core Keyed `Hostile` = Feindlich. |
 | work types / caring (settings) | Arbeitstyp, `Aktivierte Arbeitstypen`, `Der Pilot kann diese Arbeitstypen übernehmen: {0}.` / Fürsorge | Core Keyed `NeedDoctorDesc` "Weise einem Kolonisten den Arbeitstyp 'Arzt' zu", `IncapableOfTooltipWorkTypes` Deaktivierte Arbeiten, `WorkTagCaring` Fürsorge; `{0}` is the `labelShort` list (Arzt), so it sits after a colon. |
-| suppressability (CE, Workshop) | Anfälligkeit für Unterdrückung | Coined; CE ships no German. |
-| Shot stops a {0} (heart attack setting) | `Spritze beendet einen {0}`, tooltip `beendet eine Adrenalinspritze einen {1}, statt den Schub auszulösen` | `{0}` is Core `HeartAttack.label` Herzinfarkt (m.), so the article is fixed masculine accusative, as in the Workshop's "beendet einen Herzinfarkt"; "the boost" is the rush stage, Schub. |
+| Shot stops a {0} (heart attack setting) | `Spritze beendet einen {0}`, tooltip `beendet eine Adrenalinspritze einen {1}, statt den Schub auszulösen` | `{0}` is Core `HeartAttack.label` Herzinfarkt (m.), so the article is fixed masculine accusative; "the boost" is the rush stage, Schub. |
 
 ## Stranger in black
 
 | English | German | Grounding |
 |---|---|---|
-| man in black (section header) / the stranger (in prose) | Mysteriöser Fremder / der Fremde | Core `StrangerInBlackJoin.letterLabel` Mysteriöser Fremder; the Workshop page's `[h2]Mysteriöser Fremder[/h2]` and "der Fremde". Settings prose keeps the generic masculine even with the gender unfixed, as vanilla's letter does. |
+| man in black (section header) / the stranger (in prose) | Mysteriöser Fremder / der Fremde | Core `StrangerInBlackJoin.letterLabel` Mysteriöser Fremder. Settings prose keeps the generic masculine even with the gender unfixed, as vanilla's letter does. |
 | `MDWC_StrangerInBlack` label / labelFemale / labelMale / labelPlural | mysteriöser Fremder / mysteriöse Fremde / mysteriöser Fremder / mysteriöse Fremde | Core `StrangerInBlack` PawnKindDef, verbatim (the def is a copy of it). |
 | duster / revolver | Staubmantel / Revolver | Core `Apparel_Duster.label`, `Gun_Revolver.label`. |
 | warcasket slugthrower (VFEP gun) | Kriegssarg-Schrotflinte (f.) | Coined: VFEP describes it as an upscaled pump shotgun, Core `Gun_PumpShotgun` = Schrotflinte, hyphenated per the upstream Kriegssarg compound rule. Rejected: Kriegssarg-Flinte (loses the shotgun reading), a slug compound (Flintenlaufgeschoss is jargon). Move upstream if a sibling names the gun. |
-| warcasket kit (the set, in the summaries) | Kriegssarg-Set, `trägt bei seiner Ankunft ein schwarzes Kriegssarg-Set` | Set per the upstream `das Gefahrenschutz-Set` and the Workshop's "das Set"; never Kit, which would read as the charge noun Medizinkit. |
+| warcasket kit (the set, in the summaries) | Kriegssarg-Set, `trägt bei seiner Ankunft ein schwarzes Kriegssarg-Set` | Set per the upstream `das Gefahrenschutz-Set`; never Kit, which would read as the charge noun Medizinkit. |
 | researched (warcaskets) | `Erst wenn Kriegssärge erforscht sind`, `wenn die Kolonie Kriegssärge erforscht hat` | Core Keyed `GlowerChangeColorNeedsResearch` "muss zunächst ... erforscht werden"; VFEP's research label `warcaskets` = Kriegssärge, uncited as in English. |
 | forced gender / no forced gender | fest vorgegebenes Geschlecht / `Kein festes Geschlecht für den Fremden` | Core Keyed `Gender` Geschlecht. |
 | arrival letter | der Brief zur Ankunft | Core Keyed `ShowLetters` Briefe anzeigen, `PauseOnUrgentLetter`. |
@@ -68,9 +67,6 @@ the upstream rows; a VFEP term is changed there first.
 | (default) / Default: {0}. / When enabled / When disabled | ` (Standard)` / `Standard: {0}.` / `Wenn aktiviert, ...` / `Wenn deaktiviert, ...` | Both siblings. |
 | How long / How many / The time the pilot must wait ... (tooltip openers) | Wie lange ... / Wie viele ... / Wie lange der Pilot nach einem ... warten muss, bevor ... | Shipcracker `SCWC_CooldownDesc`, `SCWC_TankCapacityDesc`, Toxin's `Wie ...` openers (also vanilla's most common tooltip openers). |
 | reload | nachladen, `Wird mit {0} nachgeladen.` | Toxin `TXWC_JetReserveDesc`; Core `Stat_Thing_Reload*`. |
-| Workshop headers, safe to add / remove, SOS2 and VGE bullets, CE armor clause, mix and match, links | `[h1]Überblick[/h1]`, `[h2]Das Set[/h2]`, `[h1]Mod-Kompatibilität[/h1]`, `[h1]FAQ[/h1]`, `[h1]Links[/h1]`, `[b]Torso:[/b]` / `[b]Schulterpanzer:[/b]` / `[b]Helm:[/b]`, the two save bullets (`eingesargt`, per the upstream entomb row), `Rüstungswerte, Bulk und Bulk-Kapazität liegen auf dem Niveau ...`, `Es gelten dessen Vakuumregeln für Kriegssärge.`, `EVA-tauglich nach denselben Regeln wie die Sets aus VFE Pirates.`, `Die Teile lassen sich nach Belieben mit den Sets aus VFE Pirates kombinieren.`, the GitHub and art lines | Toxin and Shipcracker Workshop pages. |
-| Workshop intro | Ein neuer Kriegssarg der Techstufe Raumfahrt für [url=...]Vanilla Factions Expanded - Pirates[/url]. | Shipcracker. |
-| FAQ frames | `[b]F: Wie bekomme ich es?[/b]` / `A: Erforsche das VFE-Pirates-Projekt 'Raumfahrt-Kriegssärge' ...`, `[b]F: Ist das Set unausgewogen?[/b]` | Shipcracker; the answer body follows Medic's English ("build it"). |
 
 ## Charge nouns
 
@@ -131,8 +127,8 @@ Spritzen mehr.` The mod's own strings agree: `Medizinkits: {0} / {1}`,
   three); a modded masculine medicine would read `Keine Verband geladen`.
 - All free prose: the three descriptions' first paragraphs and the shared
   paragraphs 2 and 3, both ability descriptions, the hediff and trait
-  descriptions, every settings tooltip and summary, and the whole Workshop
-  page. A fresh register read rewrote the calques it found.
+  descriptions, every settings tooltip and summary. A fresh register read
+  rewrote the calques it found.
 - The stranger section: `Kriegssarg-Schrotflinte`, `Kriegssarg-Set` in the
   summaries, and the gender-resolved arrival letter (label and text), which
   rests on the letter being formatted with the pawn as `PAWN`; an in-game
