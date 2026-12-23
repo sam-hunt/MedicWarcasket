@@ -1,7 +1,7 @@
 ---
 name: translate
 description: Generate, update, or audit mod localization (DefInjected plus one Keyed file) for a target language, grounded in Vanilla Factions Expanded - Pirates warcasket terminology plus vanilla Core/Odyssey apparel and medical terminology for Medic Warcasket's single warcasket set. Use when asked to add a language, update translations, or check translation freshness.
-argument-hint: "[language, e.g. French | update | check]"
+argument-hint: "[language, e.g. German | update | check]"
 ---
 
 # Translate
@@ -198,8 +198,8 @@ notes for the shim or flow edit this repo owes before continuing.
   strings also name it in the mod's own Keyed text ("shots"), so render the
   two alike. Every roster
   language has a one-word equivalent; render it so the worker survives it.
-  A form the language worker's fallback would mangle (Spanish's rule plural
-  keeping the accent on an `-ión` noun) gets its forms from
+  A form the language worker's fallback would mangle (German's appended
+  `s` on a noun with another plural) gets its forms from
   `1.6/Languages/<Language>/WordInfo/plural.txt` (`singular;plural`, one
   line; Russian also `case.txt` rows for both numbers), lowercase file
   names. French's worker never reads the table, so the French noun must be

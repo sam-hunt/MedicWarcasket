@@ -126,7 +126,7 @@ Per `l10n/languages/English.md` and the `player-text-vanilla-register` memory:
   `MDWC_WorkSummary` still read correctly.
 - The trait description ("not capable of most work, but can still do doctor work") stays true:
   research is opt-in.
-- Eight languages carry the Keyed file, so any English change needs a `/translate` pass before
+- Nine languages carry the Keyed file, so any English change needs a `/translate` pass before
   the release that ships it.
 
 ### 3.5 Unaffected
